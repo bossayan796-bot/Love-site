@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Nidhi 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe6ee, #ffd4e2, #ffc2d6);
+      transition: background 0.6s ease;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .card {
+      width: 92%;
+      max-width: 380px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(255, 105, 180, 0.2);
+      padding: 28px 18px 24px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .title {
+      font-size: 30px;
+      color: #e91e63;
+      font-weight: bold;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 10px rgba(255, 105, 180, 0.2);
+    }
+
+    .subtitle {
+      font-size: 22px;
+      color: #c2185b;
+      font-weight: bold;
+      line-height: 1.55;
+      min-height: 92px;
+      margin-bottom: 18px;
+      padding: 0 8px;
+    }
+
+    .play-area {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      border-radius: 22px;
+    }
+
+    #yesBtn, #noBtn {
+      position: absolute;
+      border: none;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 18px;
+      padding: 14px 30px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+      transition: transform 0.25s ease, opacity 0.25s ease, width 0.25s ease, height 0.25s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #24c95c, #3ad16b);
+      left: 70px;
+      top: 160px;
+      z-index: 3;
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #ff3b30, #ff5c52);
+      left: 210px;
+      top: 160px;
+      z-index: 4;
+      min-width: 92px;
+    }
+
+    .romantic-title {
+      font-size: 32px;
+      color: #e91e63;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .romantic-text {
+      font-size: 22px;
+      color: #ad1457;
+      font-weight: bold;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+
+    .gif-wrap {
+      margin-top: 8px;
+      min-height: 180px;
+    }
+
+    .gif-wrap img {
+      width: 220px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 5s linear forwards;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.92;
+      z-index: 2;
+    }
+
+    .cry {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: cryUp 3.2s linear forwards;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cryUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-95vh) rotate(18deg) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    .small-note {
+      margin-top: 10px;
+      color: #d81b60;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="loveSong" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-11767.mp3"></audio>
+
+  <!-- PAGE 1 -->
+  <section class="screen active" id="page1">
+    <div class="card">
+      <div class="title">Nidhi Meri Baat Suno 💗</div>
+      <div class="subtitle">
+        Mujhe Bhi Ek Baar Apna Partner Banne Ka Moka Do Plz 😭
+      </div>
+
+      <div class="play-area" id="playArea">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="screen" id="page2">
+    <div class="card">
+      <div class="romantic-title">Love You 💖</div>
+
+      <div class="gif-wrap">
+        <img src="https://media.tenor.com/2roX3uxz_68AAAAC/cat-love.gif" alt="Romantic Cats">
+      </div>
+
+      <div class="romantic-text">
+        Tumhe Kabhi Niraash Nhi Karunga<br>
+        Pinky Promise 🥀😭
+      </div>
+
+      <div class="small-note">
+        Ab hum dono ek ho gaye hain ❤️
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const body = document.body;
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const playArea = document.getElementById("playArea");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const loveSong = document.getElementById("loveSong");
+
+    let noClickCount = 0;
+
+    const noTexts = [
+      "Nhi Nidhi 😭😭😭",
+      "Kya Pta Me Tumhari Life Ka Life Chnger Ho Sakta hu 💔",
+      "Maan Jaao Naa Jiddii Kahi ki 🥺",
+      "Fir Wahi Baat... Yes pe Dabao 😭",
+      "Please Nidhi Please 🥺🥺❤️‍🩹",
+      "Please Nidhi Please 🥺🥺❤️‍🩹"
+    ];
+
+    const bgSteps = [
+      "linear-gradient(135deg, #ffe6ee, #ffd4e2, #ffc2d6)",
+      "linear-gradient(135deg, #ffdce8, #ffc7d9, #ffb0c8)",
+      "linear-gradient(135deg, #ffd1e1, #ffb5cc, #ff95b5)",
+      "linear-gradient(135deg, #ffc4da, #ffa4c1, #ff7eab)",
+      "linear-gradient(135deg, #ffb8d4, #ff90b9, #ff679d)",
+      "linear-gradient(135deg, #ffadc9, #ff7fae, #ff4f89)"
+    ];
+
+    function updateBg() {
+      const i = Math.min(noClickCount, bgSteps.length - 1);
+      body.style.background = bgSteps[i];
+    }
+
+    function createHeart() {
+      const el = document.createElement("div");
+      el.className = "heart";
+      const items = ["💖", "💗", "💕", "💞", "❤️"];
+      el.innerHTML = items[Math.floor(Math.random() * items.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (18 + Math.random() * 22) + "px";
+      el.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+
+    function createCryEmoji() {
+      const el = document.createElement("div");
+      el.className = "cry";
+      const items = ["😭", "🥺", "💔", "😭", "🥀"];
+      el.innerHTML = items[Math.floor(Math.random() * items.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (22 + Math.random() * 18) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function cryBurst() {
+      for (let i = 0; i < 12; i++) {
+        setTimeout(createCryEmoji, i * 90);
+      }
+    }
+
+    function heartBurst() {
+      for (let i = 0; i < 24; i++) {
+        setTimeout(createHeart, i * 120);
+      }
+    }
+
+    function moveNoButton() {
+      const areaWidth = playArea.clientWidth;
+      const areaHeight = playArea.clientHeight;
+
+      const noWidth = noBtn.offsetWidth;
+      const noHeight = noBtn.offsetHeight;
+
+      const yesX = parseFloat(yesBtn.style.left || 70);
+      const yesY = parseFloat(yesBtn.style.top || 160);
+      const yesW = yesBtn.offsetWidth;
+      const yesH = yesBtn.offsetHeight;
+
+      let x, y, tries = 0;
+      let overlap = true;
+
+      while (overlap && tries < 120) {
+        x = Math.random() * Math.max(20, areaWidth - noWidth - 20);
+        y = Math.random() * Math.max(20, areaHeight - noHeight - 20);
+
+        const noLeft = x;
+        const noTop = y;
+        const noRight = x + noWidth;
+        const noBottom = y + noHeight;
+
+        overlap = !(
+          noRight < yesX - 20 ||
+          noLeft > yesX + yesW + 20 ||
+          noBottom < yesY - 20 ||
+          noTop > yesY + yesH + 20
+        );
+
+        tries++;
+      }
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function handleNoClick() {
+      const textIndex = Math.min(noClickCount, noTexts.length - 1);
+      noBtn.innerHTML = noTexts[textIndex];
+
+      noClickCount++;
+
+      const noScale = Math.max(1 - noClickCount * 0.14, 0.18);
+      noBtn.style.transform = `scale(${noScale})`;
+
+      const yesScale = Math.min(1 + noClickCount * 0.08, 1.5);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      updateBg();
+      cryBurst();
+      moveNoButton();
+
+      if (noClickCount >= 6) {
+        noBtn.style.opacity = "0";
+        noBtn.style.pointerEvents = "none";
+      }
+    }
+
+    noBtn.addEventListener("click", handleNoClick);
+    noBtn.addEventListener("touchstart", function(e) {
+      e.preventDefault();
+      handleNoClick();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", function() {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+      heartBurst();
+      loveSong.play().catch(() => {});
+    });
+
+    setInterval(() => {
+      if (page2.classList.contains("active")) {
+        createHeart();
+      }
+    }, 350);
+  </script>
+</body>
+</html>
